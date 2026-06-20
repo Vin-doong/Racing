@@ -25,10 +25,10 @@
 
 ```bash
 pip install -r requirements.txt
-python -m server.main
+python -m uvicorn server.main:app --host 0.0.0.0 --port 10000
 ```
 
-서버가 `http://0.0.0.0:8000`에서 실행됩니다. 브라우저로 `http://localhost:8000` 접속.
+서버가 `http://0.0.0.0:10000`에서 실행됩니다. 브라우저로 `http://localhost:10000` 접속.
 
 > 솔로 플레이는 정적 파일만으로도 동작하지만, LAN 멀티를 쓰려면 서버 실행이 필요합니다.
 
@@ -47,12 +47,14 @@ python -m server.main
 1. 닉네임 입력 → **서킷** / 랩 수 / AI 차량 수 / **난이도** 선택 → **솔로 시작**
 2. AI를 0으로 두면 순수 **타임어택**(베스트랩은 자동 기록)
 
-### LAN 멀티 (실험)
-1. 메뉴의 **LAN 멀티** 펼치기 → 방 코드 입력(예: `race1`) → **멀티 접속**
-2. 같은 네트워크의 다른 PC에서 `http://<호스트-LAN-IP>:8000` 접속 → **같은 방 코드**로 접속
-3. 서로의 차량이 실시간으로 보입니다(고스트 방식 — 차량 간 충돌은 없음)
+### LAN 멀티
+1. **방장**: 메뉴의 **LAN 멀티** 펼치기 → **방 만들기** → 생성된 **방 코드/초대 링크**를 공유
+2. **참가자**: 같은 네트워크의 다른 PC에서 호스트 주소(`http://<호스트-LAN-IP>:10000`) 접속 → 받은 **방 코드 입력 → 참가** (초대 링크를 열면 자동 입력)
+3. **대기실**에 모이면 방장이 트랙·랩·난이도를 정하고 **경주 시작** → 다 같이 출발
+4. 서로의 차량이 실시간으로 보입니다(고스트 방식 — 차량 간 충돌은 없음)
 
-> 메뉴 하단에 이 PC의 LAN 주소가 표시됩니다.
+> 메뉴의 LAN 멀티 칸 상단에 이 서버의 접속 주소가 표시됩니다.
+> 자세한 설정은 [LAN_가이드.md](LAN_가이드.md) 참고.
 
 ## 프로젝트 구조
 
@@ -79,11 +81,11 @@ racing/
 
 ## 방화벽 설정 (Windows)
 
-LAN의 다른 기기에서 접속하려면 호스트 PC의 8000 포트를 허용해야 합니다.
+LAN의 다른 기기에서 접속하려면 호스트 PC의 10000 포트를 허용해야 합니다.
 
 PowerShell(관리자):
 ```powershell
-New-NetFirewallRule -DisplayName "Racing" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow
+New-NetFirewallRule -DisplayName "Racing" -Direction Inbound -Protocol TCP -LocalPort 10000 -Action Allow
 ```
 
 ## 트랙 추가 / 재생성
