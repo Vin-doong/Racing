@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>LAN Racing 🏎️</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-row"><span class="hud-label">LAP</span><span id="hud-lap">1/3</span></div>
+    <div class="hud-row"><span class="hud-label">순위</span><span id="hud-pos">1/1</span></div>
+    <div class="hud-row"><span class="hud-label">현재랩</span><span id="hud-time">0.00</span></div>
+    <div class="hud-row"><span class="hud-label">베스트</span><span id="hud-best">--</span></div>
+    <div class="hud-row"><span class="hud-label">속도</span><span id="hud-speed">0</span></div>
+  </div>
+
+  <!-- 카운트다운 / 토스트 -->
+  <div id="bigtext" class="hidden"></div>
+
+  <!-- 시작 메뉴 -->
+  <div id="menu" class="overlay">
+    <div class="card">
+      <h1>🏎️ LAN Racing</h1>
+      <p class="sub">탑다운 서킷 레이서</p>
+
+      <label>닉네임
+        <input id="name" type="text" maxlength="12" placeholder="Racer" />
+      </label>
+
+      <div class="grid2">
+        <label>차량 디자인
+          <select id="design">
+            <option value="f1" selected>F1</option>
+            <option value="kenney">스탠다드</option>
+          </select>
+        </label>
+        <div>
+          <span class="fldlabel">색상</span>
+          <div id="colors" class="swatches"></div>
+        </div>
+      </div>
+
+      <label>서킷
+        <select id="track"><!-- tracks.js 로 채움 --></select>
+      </label>
+
+      <div class="grid2">
+        <label>랩 수
+          <select id="laps">
+            <option value="1">1</option>
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+          </select>
+        </label>
+        <label>AI 차량
+          <select id="ai">
+            <option value="0">0 (타임어택)</option>
+            <option value="1">1</option>
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="7">7</option>
+          </select>
+        </label>
+      </div>
+
+      <label>난이도
+        <select id="difficulty">
+          <option value="easy">이지 — AI 느림, 접지력 보조</option>
+          <option value="normal" selected>노멀</option>
+          <option value="hard">하드 — AI 매우 빠름</option>
+        </select>
+      </label>
+
+      <button id="btn-solo" class="primary">솔로 시작</button>
+
+      <details class="mp">
+        <summary>LAN 멀티 — 친구와 같이 하기 ▾</summary>
+
+        <div class="mp-guide">
+          <div class="mp-host">
+            <span class="fldlabel">📡 이 서버 접속 주소</span>
+            <div class="hostaddr">
+              <code id="mp-addr">확인 중…</code>
+              <button id="btn-copy" class="ghost mini" type="button">주소 복사</button>
+            </div>
+          </div>
+
+          <ol class="mp-steps">
+            <li><b>모두</b>: 같은 네트워크에서 브라우저로 위 주소에 접속. (안 열리면 보통 <b>방화벽 10000 포트</b> 문제)</li>
+            <li><b>방장</b>: <b>방 만들기</b> → 생성된 <b>방 코드</b>(또는 초대 링크)를 같이 할 사람에게 전달.</li>
+            <li><b>참가자</b>: 받은 <b>방 코드</b>를 입력하고 <b>참가</b>. (초대 링크를 열면 코드 자동 입력)</li>
+            <li><b>대기실</b>에 모이면 방장이 트랙·랩·난이도를 정하고 <b>경주 시작</b> → 다 같이 출발!</li>
+          </ol>
+        </div>
+
+        <button id="btn-create" class="primary">방 만들기 (방장)</button>
+
+        <div class="grid2 mp-join">
+          <label>방 코드로 참가
+            <input id="room" type="text" maxlength="8" placeholder="예: ABC23" autocapitalize="characters" />
+          </label>
+          <div class="endcol">
+            <button id="btn-mp" class="ghost">참가</button>
+          </div>
+        </div>
+        <p id="mp-info" class="tiny"></p>
+      </details>
+
+      <p class="controls-hint">조작: <b>← →</b> 조향 · <b>↑</b> 가속 · <b>↓</b> 브레이크 · <b>R</b> 리스폰</p>
+    </div>
+  </div>
+
+  <!-- 대기실 (LAN 멀티) -->
+  <div id="lobby" class="overlay hidden">
+    <div class="card">
+      <h1>🏁 대기실</h1>
+      <p class="sub">방 코드 <b id="lobby-room" class="room-code-big"></b></p>
+      <div class="hostaddr lobby-invite">
+        <button id="btn-invite" class="ghost mini" type="button">초대 링크 복사</button>
+        <button id="btn-invite-code" class="ghost mini" type="button">방 코드 복사</button>
+      </div>
+      <div id="lobby-players" class="lobby-players"></div>
+      <p id="lobby-cfg" class="tiny"></p>
+      <p id="lobby-hint" class="tiny"></p>
+      <button id="btn-start" class="primary hidden">경주 시작</button>
+      <button id="btn-leave" class="ghost">나가기</button>
+    </div>
+  </div>
+
+  <!-- 결과 -->
+  <div id="result" class="overlay hidden">
+    <div class="card">
+      <h1 id="result-title">🏁 완주!</h1>
+      <div id="result-body"></div>
+      <button id="btn-again" class="primary">다시</button>
+      <button id="btn-menu" class="ghost">메뉴로</button>
+    </div>
+  </div>
+
+  <script src="/static/js/tracks.js"></script>
+  <script src="/static/js/track.js"></script>
+  <script src="/static/js/game.js"></script>
+</body>
+</html>

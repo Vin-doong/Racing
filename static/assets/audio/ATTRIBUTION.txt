@@ -1,0 +1,11 @@
+engine.wav (실제 엔진 루프)
+
+출처: OpenGameArt - "Car Engine Loop 96kHz, 4s" (Trigger Rally 용으로 제작)
+URL:  https://opengameart.org/content/car-engine-loop-96khz-4s
+라이선스: CC-BY 3.0 / GPL 3.0 / GPL 2.0 (택1)
+파일: engine-loop-1-normalized.wav 를 engine.wav 로 사용
+
+게임에서 이 루프를 반복 재생하며 RPM 에 따라 재생속도(피치)를 변조한다.
+재배포 시 CC-BY 출처표기(또는 GPL 준수)가 필요하다.
+
+(이전 폴백/대체용 CC0 루프: loop_0/2/4.wav — OpenGameArt "Racing Car Engine Sound Loops", CC0)

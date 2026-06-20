@@ -1,0 +1,10 @@
+F1 차량 스프라이트 (red.png)
+
+출처: OpenGameArt - "2D Formula 1 Cars"
+URL:  https://opengameart.org/content/2d-formula-1-cars
+라이선스: GPL 2.0
+
+게임 내 5색 차량은 이 빨강 스프라이트 1장을 런타임에 hue-rotate 하여 생성합니다.
+GPL 2.0 특성상 재배포 시 라이선스 유지 및 출처 표기가 필요합니다.
+
+CC0 대체 에셋이 필요하면 ../cars/ 의 Kenney Racing Pack(CC0)을 사용하세요.
