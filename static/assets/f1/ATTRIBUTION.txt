@@ -1,6 +1,7 @@
 F1 차량 스프라이트 (red.png)
 
 출처: OpenGameArt - "2D Formula 1 Cars"
+제작자: makecodediy (https://makecodediy.blogspot.com/)
 URL:  https://opengameart.org/content/2d-formula-1-cars
 라이선스: GPL 2.0
 

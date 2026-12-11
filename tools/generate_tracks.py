@@ -191,7 +191,7 @@ def main():
         }
 
     js = "/* tracks.js — 트랙 데이터(자동 생성). tools/generate_tracks.py 로 재생성.\n"
-    js += " * 실제 서킷 출처: bacinger/f1-circuits (MIT). */\n"
+    js += " * 실제 서킷 출처: bacinger/f1-circuits — MIT License, Copyright (c) 2019-2025 Tomislav Bacinger. */\n"
     js += "const TRACKS = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     OUT.write_text(js, encoding="utf-8")
     print(f"wrote {OUT} ({OUT.stat().st_size} bytes), {len(data)} tracks")

@@ -112,16 +112,20 @@ python tools/generate_tracks.py
 
 ## 그래픽 / 데이터 / 사운드 출처
 
-- **트랙 데이터**: [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits), **MIT License**.
+- **트랙 데이터**: [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits), **MIT License** (Copyright (c) 2019-2025 Tomislav Bacinger).
   실제 서킷 GPS 좌표를 로컬 픽셀로 투영해 사용.
-- **F1 차량 스프라이트**: [OpenGameArt — 2D Formula 1 Cars](https://opengameart.org/content/2d-formula-1-cars), **GPL 2.0**.
+- **F1 차량 스프라이트**: [OpenGameArt — 2D Formula 1 Cars](https://opengameart.org/content/2d-formula-1-cars) (makecodediy), **GPL 2.0**.
   빨강 1색을 받아 런타임 색상 회전으로 5색 변형. *(GPL은 재배포 시 라이선스 유지·출처표기 필요)*
 - **대체 차량 스프라이트**: [Kenney — Racing Pack](https://kenney.nl/assets/racing-pack), **CC0 1.0**.
   `static/assets/cars/`에 동봉(스프라이트 미로드 시 폴백 또는 교체용).
-- **엔진음**: [OpenGameArt — Racing Car Engine Sound Loops](https://opengameart.org/content/racing-car-engine-sound-loops) (domasx2), **CC0**.
+- **엔진음 (주)**: [OpenGameArt — Car Engine Loop 96kHz, 4s](https://opengameart.org/content/car-engine-loop-96khz-4s) (qubodup), **CC-BY 3.0**.
+  `static/assets/audio/engine.wav`. RPM 에 따라 재생 속도(피치)를 바꿔 반복 재생.
+- **엔진음 (예비)**: [OpenGameArt — Racing Car Engine Sound Loops](https://opengameart.org/content/racing-car-engine-sound-loops) (domasx2), **CC0**.
   `static/assets/audio/`의 `loop_*.wav`. RPM 구간별 크로스페이드 + 피치 변조로 사용.
 - **트랙 렌더링**: 코드로 직접 렌더링(외부 의존성 없음).
 
 ## 라이선스
 
-게임 코드는 자유롭게 사용/수정 가능. 에셋·데이터는 각 출처의 라이선스를 따릅니다(위 참조).
+게임 코드는 [MIT License](LICENSE). 에셋·데이터는 각 출처의 라이선스를 따릅니다(위 참조).
+
+이 프로젝트는 Formula 1 및 관련 단체와 관계없는 개인 비상업 프로젝트입니다. 서킷 이름은 실제 장소를 설명하기 위해서만 사용합니다.
